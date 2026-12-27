@@ -602,7 +602,13 @@ async function start() {
   const act = i => things[i]?.act?.();
   document.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', () => act(stops.indexOf(b.closest('.stop')))));
   addEventListener('pointermove', e => { if (e.pointerType === 'mouse') pointer = clamp(e.clientX / SW * 2 - 1, -1, 1); });
-  addEventListener('deviceorientation', e => { if (e.gamma != null) tilt = clamp(e.gamma / 45, -1, 1); });
+  // Turning the phone rocks the lamp, but however the phone is held, the lamp soon hangs straight again.
+  let held = null, rest = 0;
+  addEventListener('deviceorientation', e => {
+    if (e.gamma == null) return;
+    if (held === null || Math.abs(e.gamma - held) > 60) rest += e.gamma - (held ?? 0);   // first reading, or the sensor flipping over
+    held = e.gamma;
+  });
   const ray = new THREE.Raycaster(), ground = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), hit = new THREE.Vector3();
   document.querySelector('.stage').addEventListener('click', e => {
     if (e.target.closest('a, button, input, label') || e.clientY > BAR + SH || e.clientX > SW) return;
@@ -713,6 +719,7 @@ async function start() {
     if (!still) {
       if (Math.abs(goal - lampX) > 14) lampX = goal - Math.sign(goal - lampX) * 7;
       lampV += a * dt; lampX += lampV * dt;
+      if (held !== null) { rest += (held - rest) * Math.min(1, dt * 1.6); tilt = clamp((held - rest) / 45, -.6, .6); }
       swing.vx += (-swing.x * 16 - swing.vx * 1.5 - a * .055 + tilt * 4) * dt; swing.x = clamp(swing.x + swing.vx * dt, -.42, .42);
       swing.vz += (-swing.z * 14 - swing.vz * 1.5) * dt; swing.z += swing.vz * dt;
       camX = lerp(camX, place * GAP, 1 - Math.exp(-dt * 7));

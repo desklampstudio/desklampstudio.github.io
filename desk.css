@@ -15,8 +15,9 @@
 
 .live .top { position: fixed; color: var(--cream); background: var(--black); padding-block: 8px; }
 .live .stop { display: block; min-height: 0; height: 100vh; height: 100svh; background: none; color: var(--cream); overflow: visible; scroll-snap-align: start; scroll-snap-stop: always; }
-.live .dash, .live footer { position: relative; z-index: 4; }
+.live .dash, .live .contact, .live footer { position: relative; z-index: 4; }
 .live .dash { scroll-snap-align: start; scroll-snap-stop: always; }
+.live .contact { scroll-snap-align: start; }
 .live footer { scroll-snap-align: end; }
 
 /* Words sit on the front of the desk. --edge is set by desk.js. */

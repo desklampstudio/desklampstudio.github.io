@@ -32,7 +32,7 @@ try { if (location.protocol !== 'file:' && document.createElement('canvas').getC
 
 <nav class="top" aria-label="Main">
   <a class="name" href="#top">Desklamp Studio</a>
-  <a href="https://www.instagram.com/desklampstudio/">Instagram</a>
+  <span><a href="#contact">Contact</a> <a class="insta" href="https://www.instagram.com/desklampstudio/">Instagram</a></span>
 </nav>
 <button class="cord" type="button" aria-pressed="true" aria-label="Lamp"><span></span></button>
 <p class="hunt play" id="hunt" role="status"></p>
@@ -166,10 +166,33 @@ try { if (location.protocol !== 'file:' && document.createElement('canvas').getC
     <div><dt>What you need</dt><dd>Windows 10 or 11, Chrome or Edge, and the Google account that owns your channel.</dd></div>
   </dl>
 </section>
+
+<section class="contact" id="contact">
+  <div>
+    <h2>Write to me</h2>
+    <p>Pick what it’s about, or just write.</p>
+    <div class="topics" role="group" aria-label="What is it about?" hidden>
+      <button type="button" aria-pressed="false">An app idea</button>
+      <button type="button" aria-pressed="false">Creator Dashboard</button>
+      <button type="button" aria-pressed="false">Something is broken</button>
+      <button type="button" aria-pressed="false">Working together</button>
+    </div>
+    <!-- THE EMAIL ADDRESS: find and replace it, it is in this section three times. -->
+    <a class="address" id="mail" href="mailto:EMAIL_ADDRESS">EMAIL_ADDRESS</a>
+    <div class="acts">
+      <button class="btn" type="button" id="copy" hidden>Copy the address</button>
+      <a class="btn" href="https://www.instagram.com/desklampstudio/">Message on Instagram</a>
+    </div>
+    <p class="said" id="said" role="status"></p>
+  </div>
+  <a class="envelope" href="mailto:EMAIL_ADDRESS" aria-hidden="true" tabindex="-1">
+    <span class="letter"><b>Hello</b><i></i><i></i><i></i></span>
+  </a>
+</section>
 </main>
 
 <footer>
-  <p class="back"><a href="#dashboard">Dashboard</a> <a href="#lumen">Lumen</a> <a href="#car">Car</a> <a href="#sand">Sand</a> <a href="#farm">Farm</a> <a href="#kart">Kart</a></p>
+  <p class="back"><a href="#dashboard">Dashboard</a> <a href="#lumen">Lumen</a> <a href="#car">Car</a> <a href="#sand">Sand</a> <a href="#farm">Farm</a> <a href="#kart">Kart</a> <a href="#contact">Contact</a></p>
   <p>Creator Dashboard is not made or endorsed by Google or YouTube. Brio Garage is not linked to Honda.</p>
   <p>Car model, changed by me: “Honda Brio Satya E 2019” by huggylongnap99 on Sketchfab, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 </footer>
@@ -178,6 +201,7 @@ try { if (location.protocol !== 'file:' && document.createElement('canvas').getC
   <p>Press and hold the picture to save it. On a computer, right-click it.</p>
   <form method="dialog"><button class="btn">Close</button></form>
 </dialog>
+<script src="contact.js"></script>
 <script type="module" src="desk.js" onerror="document.documentElement.classList.remove('live')"></script>
 </body>
 </html>

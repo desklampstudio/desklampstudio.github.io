@@ -32,6 +32,7 @@ a { color: inherit; text-underline-offset: 3px; }
 .hero { min-height: 100svh; background: var(--orange); transition: background .2s; }
 .top { position: absolute; inset: 0 0 auto; z-index: 3; display: flex; justify-content: space-between; padding: 22px var(--pad); font-weight: 700; }
 .top a { text-decoration: none; padding: 6px 0; }
+.top span { display: flex; gap: clamp(14px, 2.4vw, 32px); }
 .top a:hover { text-decoration: underline; }
 .hero h1 { font-size: clamp(60px, min(11.5vw, 19svh), 184px); max-width: 7.2em; margin: 0 auto 32px; }
 .cord, .play { display: none; }
@@ -78,13 +79,31 @@ dd { margin: 0; }
 
 .hero .acts, .next .acts { justify-content: center; }
 
+/* Contact: the envelope opens and the letter shows the topic picked. */
+.contact { background: var(--light); padding: clamp(72px, 9vw, 130px) max(var(--pad), calc(50vw - 640px)); display: grid; grid-template-columns: 1.25fr 1fr; gap: 48px 72px; align-items: center; overflow: hidden; }
+.contact > * { min-width: 0; }
+.contact p { max-width: 32em; margin: 20px 0 24px; }
+.topics:not([hidden]) { display: flex; flex-wrap: wrap; gap: 10px; }
+.topics button { font: inherit; font-weight: 700; color: var(--black); background: none; border: 2px solid var(--black); border-radius: 12px; padding: 10px 16px; cursor: pointer; }
+.topics button[aria-pressed=true] { background: var(--black); color: var(--light); }
+.address { display: inline-block; margin: 26px 0 22px; font-size: clamp(19px, 2.7vw, 36px); font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.address:hover { text-decoration-color: var(--orange); }
+.contact .said { min-height: 1.5em; margin: 12px 0 0; }
+.envelope { position: relative; display: block; width: min(100%, 420px); aspect-ratio: 3 / 2; margin: 110px auto 0; background: #c93f0c; border-radius: 0 0 14px 14px; text-decoration: none; }
+.envelope::before { content: ''; position: absolute; inset: auto 0 100%; height: 48%; background: #c93f0c; clip-path: polygon(0 101%, 50% 0, 100% 101%); }
+.envelope::after { content: ''; position: absolute; inset: 0; background: var(--orange); border-radius: 0 0 14px 14px; clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%); }
+.letter { position: absolute; inset: -14% 7% 8%; background: var(--cream); border-radius: 8px; padding: 22px 24px; transition: transform .35s cubic-bezier(.2, 1.3, .5, 1); }
+.envelope:hover .letter, .letter.up { transform: translateY(-20%); }
+.letter b { display: block; font: 900 clamp(26px, 3vw, 38px)/1 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; margin-bottom: 16px; }
+.letter i { display: block; height: 4px; border-radius: 2px; background: var(--light); margin-top: 12px; }
+
 footer { background: var(--orange); padding: 32px var(--pad); font-size: 16px; }
 .back { display: flex; flex-wrap: wrap; gap: 4px 22px; font-weight: 700; }
 .back a { padding: 10px 0; }
 footer p + p { margin-top: 6px; }
 
 @media (max-width: 900px) {
-  .intro { grid-template-columns: 1fr; }
+  .intro, .contact { grid-template-columns: 1fr; }
   dl { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 700px) {
@@ -96,7 +115,12 @@ footer p + p { margin-top: 6px; }
   .beam { clip-path: polygon(calc(50% - var(--r)) 0, calc(50% + var(--r)) 0, calc(50% + 78vw) 100%, calc(50% - 78vw) 100%); }
   .next .beam { clip-path: polygon(calc(50% - var(--r)) 0, calc(50% + var(--r)) 0, 135% 100%, -35% 100%); }
 }
-@media (max-width: 460px) { dl { grid-template-columns: 1fr; } }
+@media (max-width: 460px) {
+  dl { grid-template-columns: 1fr; }
+  .top .insta { display: none; }   /* no room; it is in the contact part too */
+  .topics:not([hidden]) { gap: 8px; }
+  .topics button { font-size: 16px; padding: 9px 11px; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }

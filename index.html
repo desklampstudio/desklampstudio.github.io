@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desklamp Studio | Unusual apps made at one desk</title>
+<meta name="claude:search" content="Website of Desklamp Studio, a small studio of unusual apps. A long 3D desk under a swinging lamp: scroll to move the lamp, play with a toy of each app, drive a kart and pull the cord for night mode. Orange, black and lamplight.">
+<meta name="description" content="See your YouTube channel on one screen or as a 3D room, mod a car, or walk around a farm. Apps by Desklamp Studio.">
+<meta name="theme-color" content="#140e11">
+<link rel="canonical" href="https://desklampstudio.github.io/">
+<meta property="og:url" content="https://desklampstudio.github.io/">
+<meta property="og:image" content="https://desklampstudio.github.io/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Desklamp Studio">
+<meta property="og:description" content="Unusual apps made at one desk.">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preload" href="fonts/big-shoulders-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="desk.css">
+<script>
+// Browsers that can draw 3D get the desk. Everyone else gets the plain page.
+try { if (location.protocol !== 'file:' && document.createElement('canvas').getContext('webgl2')) document.documentElement.classList.add('live'); } catch (e) {}
+</script>
+<script type="importmap">{"imports": {"three": "./vendor/three.module.min.js"}}</script>
+<link rel="modulepreload" href="vendor/three.module.min.js">
+</head>
+<body>
+<a class="skip" href="#details">Skip the desk</a>
+<canvas id="desk" aria-hidden="true"></canvas>
+
+<nav class="top" aria-label="Main">
+  <a class="name" href="#top">Desklamp Studio</a>
+  <a href="https://www.instagram.com/desklampstudio/">Instagram</a>
+</nav>
+<button class="cord" type="button" aria-pressed="true" aria-label="Lamp"><span></span></button>
+<p class="hunt play" id="hunt" role="status"></p>
+<nav class="apps play" aria-label="Apps">
+  <a href="#dashboard">Dashboard</a><a href="#lumen">Lumen</a><a href="#car">Car</a><a href="#sand">Sand</a><a href="#farm">Farm</a><a href="#kart">Kart</a>
+</nav>
+
+<main>
+<div class="stage">
+  <header class="hero stop" id="top">
+    <div class="beam" aria-hidden="true"></div>
+    <svg class="lamp" viewBox="0 0 440 620" aria-hidden="true">
+      <rect x="215" y="-900" width="10" height="1304"/>
+      <path class="bulb" d="M145 543a75 75 0 0 0 150 0Z"/>
+      <path d="M0 543a220 220 0 0 1 440 0Z"/>
+    </svg>
+    <div class="words">
+      <h1>Unusual apps made at one desk</h1>
+      <p class="play">Scroll to move the lamp. Tap to drive the kart. Pull the cord.</p>
+      <div class="acts">
+        <a class="btn" href="#details">Here for DASH?</a>
+        <a class="btn plain" href="#dashboard">See the apps</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="app stop wide black" id="dashboard">
+    <img src="img/dashboard.webp" width="2000" height="1211" alt="Creator Dashboard with a sample cooking channel">
+    <div class="words">
+      <h2>Your channel on one screen</h2>
+      <p>Creator Dashboard shows YouTube creators which videos beat their usual, and what to make next.</p>
+      <div class="acts">
+        <a class="btn" href="#details">See what’s in it</a>
+        <button class="btn play" type="button" data-act="bars">Raise the bars</button>
+      </div>
+    </div>
+  </section>
+
+  <article class="app stop wide flip light" id="lumen">
+    <img src="img/lumen.webp" width="1080" height="900" alt="Lumen Studio: a dark blue 3D room with glowing towers, one for each Short, a desk and a wall of posting times" loading="lazy">
+    <div class="words">
+      <h2>Walk around your channel</h2>
+      <p>Lumen Studio turns YouTube Shorts into a 3D room. Every Short is a tower, and the hits glow. <b>Not open to the public yet.</b></p>
+      <div class="acts"><button class="btn play" type="button" data-act="lumen">Turn a hit into an idea</button></div>
+    </div>
+  </article>
+
+  <article class="app stop wide orange" id="car">
+    <img src="img/brio.webp" width="1080" height="900" alt="Brio Garage: a hatchback split down the middle, stock red on the left, modified white on the right" loading="lazy">
+    <div class="words">
+      <h2>Mod before you buy</h2>
+      <p>Brio Garage puts the stock car beside your version. Change the paint, wheels, ride height and lights.</p>
+      <div class="acts">
+        <a class="btn" href="https://claude.ai/artifact/AwjSR45bRx4ke1KNLebdPo">Open Brio Garage</a>
+        <button class="btn play" type="button" data-act="car">Repaint it</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="app stop wide flip black" id="sand">
+    <img src="img/sand.webp" width="1080" height="900" alt="Sand Workshop: a picture of a desk lamp breaking into orange and cream sand" loading="lazy">
+    <div class="words">
+      <h2>Pictures into sand</h2>
+      <p>Turn any picture into sand, scatter it, then watch it come back together. <b>Not open to the public yet.</b></p>
+      <div class="acts"><button class="btn play" type="button" data-act="sand">Scatter it</button></div>
+    </div>
+  </article>
+
+  <article class="app stop wide orange" id="farm">
+    <img src="img/farm.webp" width="1080" height="900" alt="Farm control: a small farm in 3D with ponds, vegetable beds, sheds and an orchard" loading="lazy">
+    <div class="words">
+      <h2>A whole farm in 3D</h2>
+      <p>A 2-acre farm as a moving model. Follow the water from the fish pond to the vegetable beds and back.</p>
+      <div class="acts">
+        <a class="btn" href="https://claude.ai/artifact/7eRTdkoAHWQp6RLiw2yDz1">Walk the farm</a>
+        <button class="btn play" type="button" data-act="farm">Make it rain</button>
+      </div>
+    </div>
+  </article>
+
+  <article class="app stop wide flip light" id="kart">
+    <img src="img/kart.webp" width="1080" height="900" alt="Cross Kart Trainer: a blue cross kart with a driver on a gravel track" loading="lazy">
+    <div class="words">
+      <h2>Drive a cross kart</h2>
+      <p><span class="play">The kart following you is from this one. </span>Race it on tarmac, gravel, dirt, mud or sand, in your browser.</p>
+      <div class="acts">
+        <a class="btn" href="https://thecuriousminutedaily.github.io/cross-kart-simulation/">Drive the real one</a>
+        <button class="btn play" type="button" data-act="kart">Jump</button>
+      </div>
+    </div>
+  </article>
+
+  <section class="next stop" id="next">
+    <div class="beam" aria-hidden="true"></div>
+    <svg class="lamp" viewBox="0 0 440 620" aria-hidden="true">
+      <rect x="215" y="-900" width="10" height="1304"/>
+      <path class="bulb" d="M145 543a75 75 0 0 0 150 0Z"/>
+      <path d="M0 543a220 220 0 0 1 440 0Z"/>
+    </svg>
+    <div class="words">
+      <h2>What should I build next?</h2>
+      <p class="plain">Tell me about an app you wish existed.</p>
+      <label class="play" for="idea">Write your idea. It goes on the paper.</label>
+      <input class="play" id="idea" type="text" maxlength="70" autocomplete="off" placeholder="An app that...">
+      <div class="acts"><a class="btn" id="send" href="https://www.instagram.com/desklampstudio/">Tell me on Instagram</a><button class="btn play" type="button" id="picture">Share it</button></div>
+      <p class="play note" id="copied" role="status"></p>
+    </div>
+  </section>
+</div>
+
+<section class="dash" id="details">
+  <div class="intro">
+    <h2>Creator Dashboard, up close</h2>
+    <div>
+      <!-- WHEN THE SHOP IS OPEN: change this link and its words to the buy page. -->
+      <a class="btn" href="https://www.instagram.com/desklampstudio/">Message DASH on Instagram</a>
+      <p class="small">It isn’t on sale yet. Send me the word DASH and I’ll reply with the link when it’s ready.</p>
+    </div>
+  </div>
+  <figure>
+    <picture>
+      <source media="(max-width: 700px)" srcset="img/dashboard-phone.webp" width="955" height="1078">
+      <img src="img/dashboard.webp" width="2000" height="1211" loading="lazy" alt="Creator Dashboard with a sample cooking channel: subscribers, latest uploads, weekly views, habits, and a chart of views per upload">
+    </picture>
+    <figcaption>Sample channel shown</figcaption>
+  </figure>
+  <dl>
+    <div><dt>Private</dt><dd>It runs on your own PC and can only read your channel. I can’t see your numbers.</dd></div>
+    <div><dt>Plan the week</dt><dd>Write down ideas, then drag each one onto a day.</dd></div>
+    <div><dt>Pick your light</dt><dd>Eight color themes, or build your own from four colors.</dd></div>
+    <div><dt>What you need</dt><dd>Windows 10 or 11, Chrome or Edge, and the Google account that owns your channel.</dd></div>
+  </dl>
+</section>
+</main>
+
+<footer>
+  <p class="back"><a href="#dashboard">Dashboard</a> <a href="#lumen">Lumen</a> <a href="#car">Car</a> <a href="#sand">Sand</a> <a href="#farm">Farm</a> <a href="#kart">Kart</a></p>
+  <p>Creator Dashboard is not made or endorsed by Google or YouTube. Brio Garage is not linked to Honda.</p>
+  <p>Car model, changed by me: “Honda Brio Satya E 2019” by huggylongnap99 on Sketchfab, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+</footer>
+<dialog id="shot" aria-label="Your idea as a picture">
+  <img alt="Your idea on paper under the lamp">
+  <p>Press and hold the picture to save it. On a computer, right-click it.</p>
+  <form method="dialog"><button class="btn">Close</button></form>
+</dialog>
+<script type="module" src="desk.js" onerror="document.documentElement.classList.remove('live')"></script>
+</body>
+</html>

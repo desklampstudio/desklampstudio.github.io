@@ -1,0 +1,107 @@
+/* The 3D desk. Only used when <html> has the class "live". */
+#desk { display: none; }
+.live { scroll-snap-type: y mandatory; }
+.live.moving { scroll-snap-type: none; }
+.live body { background: var(--black); }
+.live #desk { display: block; position: fixed; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .5s; pointer-events: none; }
+.live.ready #desk { opacity: 1; }
+/* While the desk loads: the drawn lamp from the plain page, on the same orange. */
+.live:not(.ready) #top { background: linear-gradient(var(--orange) 62vh, var(--black) 0); }
+.live:not(.ready) #top .lamp, .live:not(.ready) #top .beam { display: block; }
+.live:not(.ready) #top .beam { bottom: auto; height: calc(62vh - var(--rim)); }
+.live:not(.ready) #top .words { opacity: 1; pointer-events: auto; transform: none; }
+.live .play { display: revert; }
+.live .plain, .live.ready .stage .lamp, .live.ready .stage .beam, .live .next .lamp, .live .next .beam { display: none; }
+
+.live .top { position: fixed; color: var(--cream); background: var(--black); padding-block: 8px; }
+.live .stop { display: block; min-height: 0; height: 100vh; height: 100svh; background: none; color: var(--cream); overflow: visible; scroll-snap-align: start; scroll-snap-stop: always; }
+.live .dash, .live footer { position: relative; z-index: 4; }
+.live .dash { scroll-snap-align: start; scroll-snap-stop: always; }
+.live footer { scroll-snap-align: end; }
+
+/* Words sit on the front of the desk. --edge is set by desk.js. */
+.live .stop .words {
+  position: fixed; z-index: 2; left: 0; right: 0; top: var(--edge, 62vh); padding: 22px var(--pad) 0;
+  display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(32px, 6vw, 96px); align-content: start;
+  text-align: left; max-width: 1360px; margin: 0 auto;
+  opacity: 0; pointer-events: none; transform: translateY(18px); transition: opacity .07s;
+}
+.live .stop.here .words { opacity: 1; pointer-events: auto; transform: none; transition: opacity .22s .07s, transform .3s .07s; }
+.live.past .stop .words, .live.past .cord, .live.past .top, .live.past .apps, .live.past .hunt { visibility: hidden; }
+.live .stop h1, .live .stop h2 { grid-row: 1 / 9; font-size: clamp(50px, min(7.4vw, 13.5vh), 124px); max-width: none; margin: 0; color: var(--light); }
+.live .stop p { margin: 4px 0 16px; max-width: 32em; }
+.live .stop .acts { justify-content: flex-start; }
+.live .hero .words p { font-size: 20px; }
+.live .stop img { position: fixed; z-index: 2; opacity: 0; display: none; }
+.acts { display: flex; flex-wrap: wrap; gap: 12px; }
+button.btn { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.live .stop .btn { background: var(--orange); color: var(--black); }
+.live .stop .btn.play { background: #3a2c2c; color: var(--light); }
+.live .stop .btn:hover { background: var(--cream); color: var(--black); }
+.live .stop .btn:focus-visible, .live .cord:focus-visible { outline-color: var(--cream); }
+
+.live label { font-weight: 700; margin: 4px 0 8px; }
+.live input { width: 100%; max-width: 30em; font: inherit; color: var(--black); background: var(--cream); border: 0; border-radius: 12px; padding: 13px 16px; margin-bottom: 12px; }
+.live input:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.live .note { min-height: 1.5em; margin: 8px 0 0; }
+
+.live .cord { display: block; position: fixed; z-index: 3; left: 0; top: 0; width: 56px; height: 72px; margin: -44px 0 0 -28px; padding: 0; border: 0; border-radius: 12px; background: none; cursor: grab; touch-action: none; }
+.live .cord:active { cursor: grabbing; }
+
+#shot { margin: auto; border: 0; border-radius: 18px; padding: 16px; max-width: min(360px, 92vw); background: var(--black); color: var(--cream); text-align: center; }
+#shot::backdrop { background: rgb(0 0 0 / .7); }
+#shot img { margin: 0 auto; max-height: 62vh; width: auto; border-radius: 10px; }
+#shot p { margin: 12px 0; font-size: 16px; line-height: 1.4; }
+#shot .btn { background: var(--orange); color: var(--black); padding: 11px 24px; }
+
+/* Jump to any app. */
+.live .apps { display: flex; position: fixed; z-index: 3; inset: auto 0 0; justify-content: center; background: var(--black); padding: 0 calc(var(--pad) - 12px) env(safe-area-inset-bottom); }
+.apps a { padding: 13px 14px 14px; font-size: 16px; font-weight: 700; line-height: 1.3; text-decoration: none; color: #cbb59c; border-top: 3px solid #3a2c2c; }
+.apps a:hover { color: var(--cream); }
+.apps a[aria-current] { color: var(--light); border-color: var(--orange); }
+.apps a:focus-visible { outline-color: var(--cream); outline-offset: -4px; }
+.live .hunt { position: fixed; z-index: 2; left: 0; right: 0; top: 0; z-index: 3; line-height: 52px; text-align: center; margin: 0; font-size: 15px; font-weight: 700; color: #d8ffb0; pointer-events: none; }
+
+@media (max-width: 700px) {
+  .live .stop .words { display: block; padding-top: 14px; }
+  .live .stop h1, .live .stop h2 { font-size: clamp(38px, min(12.4vw, 6.6vh), 64px); margin-bottom: 8px; }
+  .live .stop h1 { font-size: clamp(44px, min(15.6vw, 8vh), 84px); }
+  .live .stop p, .live .hero .words p { font-size: 17px; line-height: 1.42; margin: 0 0 14px; }
+  .live .stop .btn { padding: 13px 18px; }
+  .live .stop label { display: block; }
+  .live .note { font-size: 16px; }
+  .live .apps { justify-content: space-between; padding-inline: 8px; }
+  .live .hunt { left: 58px; }
+  .apps a { flex: auto; text-align: center; padding: 11px 4px 13px; font-size: 15px; }
+}
+@media (max-width: 700px) and (max-height: 700px) {
+  .live .stop .words { padding-top: 10px; }
+  .live .stop h1, .live .stop h2 { font-size: 36px; margin-bottom: 6px; }
+  .live .stop p, .live .hero .words p { font-size: 16px; line-height: 1.35; margin-bottom: 10px; }
+  .live .stop .btn { padding: 10px 14px; font-size: 16px; }
+  .live input { padding: 9px 14px; margin-bottom: 9px; }
+  .live .stop .note { margin: 4px 0 0; }
+}
+@media (hover: none) {                              /* fingers leave the hover color behind */
+  .live .stop .btn:hover { background: var(--orange); color: var(--black); }
+  .live .stop .btn.play:hover { background: #3a2c2c; color: var(--light); }
+}
+@media (max-width: 340px) { .live .hunt { display: none; } }
+
+/* A phone on its side: the desk on the left, the words on the right. */
+@media (orientation: landscape) and (max-height: 480px) {
+  .live .stage::before { content: ''; position: fixed; z-index: 1; inset: 0 0 0 54%; background: var(--black); }
+  .live.past .stage::before { visibility: hidden; }
+  .live .top { padding-block: 4px; z-index: 4; background: rgb(20 14 17 / .99); }  /* fully solid makes some browsers cut the same height off the foot of the canvas */
+  .live .stop .words { display: block; top: 48px; left: 54%; margin: 0; padding: 4px 20px 0; }
+  .live .stop h1, .live .stop h2 { font-size: min(11vh, 40px); margin-bottom: 8px; }
+  .live .stop p, .live .hero .words p { font-size: 16px; line-height: 1.35; margin: 0 0 10px; }
+  .live .stop .btn { padding: 9px 12px; font-size: 15px; }
+  .live .acts { gap: 8px; }
+  .live .stop label { display: block; margin: 0 0 6px; }
+  .live input { padding: 8px 14px; margin-bottom: 8px; }
+  .live .apps { left: 54%; padding-inline: 8px; justify-content: space-between; }
+  .apps a { padding: 8px 4px 10px; font-size: 14px; }
+  .live .hunt { line-height: 47px; }
+}
+

@@ -119,6 +119,7 @@ footer p + p { margin-top: 6px; }
   dl { grid-template-columns: 1fr; }
   .top .insta { display: none; }   /* no room; it is in the contact part too */
   .topics:not([hidden]) { gap: 8px; }
+  .address { font-size: clamp(16px, 5.1vw, 19px); }
   .topics button { font-size: 16px; padding: 9px 11px; }
 }
 @media (prefers-reduced-motion: reduce) {
